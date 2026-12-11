@@ -10,6 +10,9 @@ public class BasePage {
 
     public BasePage() {
         if (driver == null) {
+            if (System.getProperty("webdriver.chrome.driver") == null) {
+                System.setProperty("webdriver.chrome.driver", new ConfigFileReader().getDriverPath());
+            }
             driver = new ChromeDriver();
         }
     }

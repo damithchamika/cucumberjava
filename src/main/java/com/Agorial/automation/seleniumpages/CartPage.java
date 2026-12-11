@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
+
 public class CartPage extends BasePage {
     private final By cartLink = By.id("nav-cart");
 
@@ -14,7 +16,7 @@ public class CartPage extends BasePage {
             throw new IllegalArgumentException("The selected search result has an invalid ASIN.");
         }
 
-        WebDriverWait wait = new WebDriverWait(driver, 10);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.elementToBeClickable(cartLink)).click();
         By cartItem = By.cssSelector("[data-itemtype='active'][data-asin='" + asin + "']");
         WebElement item = wait.until(ExpectedConditions.visibilityOfElementLocated(cartItem));

@@ -5,9 +5,10 @@ JDK for compilation and tests; if it cannot find one, set `JAVA_HOME` to the
 JDK or configure a JDK toolchain in `~/.m2/toolchains.xml`.
 
 The browser scenario also requires Chrome and a ChromeDriver compatible with
-the installed Chrome version. The configured driver in
-`src/main/resources/Configuration.properties` is a Windows executable. On
-other platforms, install a native ChromeDriver and override the path:
+the installed Chrome version. By default, the driver path comes from `driverpath`
+in `src/main/resources/Configuration.properties`, which currently points to a
+ChromeDriver installed on this Mac. On another machine, install a compatible
+ChromeDriver and update that setting or override the path:
 
 ```sh
 mvn clean test -Dwebdriver.chrome.driver=/path/to/chromedriver

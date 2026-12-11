@@ -9,6 +9,7 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -35,7 +36,7 @@ public class SearchProductPage extends BasePage {
     public String clickSecondSearchResult() {
         By results = By.cssSelector("[data-component-type='s-search-result'][data-asin]:not([data-asin=''])");
         By productLink = By.xpath(".//a[h2]");
-        List<WebElement> products = new WebDriverWait(driver, 10).until(currentDriver -> {
+        List<WebElement> products = new WebDriverWait(driver, Duration.ofSeconds(10)).until(currentDriver -> {
             List<WebElement> visibleProducts = currentDriver.findElements(results).stream()
                     .filter(WebElement::isDisplayed)
                     .filter(result -> !result.findElements(productLink).isEmpty())
@@ -52,7 +53,7 @@ public class SearchProductPage extends BasePage {
         By productTitle = By.id("productTitle");
         By humanVerification = By.xpath("//*[contains(text(), 'Check the box to continue.')]"
                 + " | //form[contains(@action, '/errors/validateCaptcha')]");
-        WebDriverWait wait = new WebDriverWait(driver, 15);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         try {
             wait.until(currentDriver -> currentDriver.findElements(humanVerification).stream()
                     .anyMatch(WebElement::isDisplayed)

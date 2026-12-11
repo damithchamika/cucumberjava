@@ -1,5 +1,6 @@
 package com.Algorial.utils;
 
+import java.time.Duration;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -18,32 +19,32 @@ public class CommonOp {
     }
 
     public WebElement waitUntilElementPresence(By locator, long timeOut) {
-        WebDriverWait wait = new WebDriverWait(driver, timeOut);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeOut));
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
     public WebElement waitUntilElementClickable(By locator, long timeOut) {
-        WebDriverWait wait = new WebDriverWait(driver, timeOut);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeOut));
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
     public boolean waitUntilElementInvisibilityOf(By locator, long timeOut) {
-        WebDriverWait wait = new WebDriverWait(driver, timeOut);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeOut));
         return wait.until(ExpectedConditions.invisibilityOf(driver.findElement(locator)));
     }
 
     public boolean waitUntilElementInvisibilityOfElementLocated(By locator, long timeOut) {
-        WebDriverWait wait = new WebDriverWait(driver, timeOut);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeOut));
         return wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
     public List<WebElement> waitUntilElementsvisibilityOf(By locator, long timeOut) {
-        WebDriverWait wait = new WebDriverWait(driver, timeOut);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeOut));
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
     }
 
     public WebElement waitUntilElementvisibilityOf(By locator, long timeOut) {
-        WebDriverWait wait = new WebDriverWait(driver, timeOut);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeOut));
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
