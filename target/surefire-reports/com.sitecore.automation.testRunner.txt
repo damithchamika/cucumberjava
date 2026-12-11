@@ -1,10 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.sitecore.automation.testRunner
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 13.69 s <<< FAILURE! -- in com.sitecore.automation.testRunner
-Add a search result to the cart.Add two of the second laptop search result to the cart -- Time elapsed: 13.04 s <<< ERROR!
-java.lang.IllegalStateException: Amazon requires human verification; the automated test cannot continue.
-	at com.Agorial.automation.seleniumpages.SearchProductPage.verifyProductPageAccessible(SearchProductPage.java:65)
-	at com.sitecore.automation.testStepDefinition.searchStepDefinition.the_selected_product_page_is_available_without_verification(searchStepDefinition.java:54)
-	at ✽.the selected product page is available without verification(file:///Users/accordinnovationssdnbhd/Desktop/playwrite/sitecoretest-main%20copy/src/test/resources/features/1/Banking/addLaptopToCart.feature:9)
-
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.12 s -- in com.sitecore.automation.testRunner
