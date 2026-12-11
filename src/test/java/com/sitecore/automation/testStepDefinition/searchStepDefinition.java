@@ -49,6 +49,11 @@ public class searchStepDefinition {
         selectedProductAsin = searchProductPage.clickSecondSearchResult();
     }
 
+    @When("^the selected product page is available without verification$")
+    public void the_selected_product_page_is_available_without_verification() {
+        searchProductPage.verifyProductPageAccessible();
+    }
+
     @When("^change the product quantity to (\\d+)$")
     public void change_the_product_quantity_to(int quantity) {
         productPage.selectQuantity(quantity);

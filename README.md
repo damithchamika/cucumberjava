@@ -15,3 +15,13 @@ mvn clean test -Dwebdriver.chrome.driver=/path/to/chromedriver
 
 ChromeDriver downloads and version matching information are available from
 [Chrome for Testing](https://googlechromelabs.github.io/chrome-for-testing/).
+
+Run the cart scenario by tag:
+
+```sh
+mvn test -Dcucumber.filter.tags="@addLaptopToCart"
+```
+
+Amazon may require human verification after opening the search result. This
+automation-only scenario fails with a message when it detects that check; it
+does not complete the verification.

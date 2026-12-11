@@ -5,6 +5,7 @@ import com.Algorial.automation.ConfigFileReader;
 import com.Algorial.utils.CommonOp;
 import com.Algorial.utils.Constants;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -45,6 +46,24 @@ public class SearchProductPage extends BasePage {
         String asin = secondProduct.getAttribute("data-asin");
         secondProduct.findElement(productLink).click();
         return asin;
+    }
+
+    public void verifyProductPageAccessible() {
+        By productTitle = By.id("productTitle");
+        By humanVerification = By.xpath("//*[contains(text(), 'Check the box to continue.')]"
+                + " | //form[contains(@action, '/errors/validateCaptcha')]");
+        WebDriverWait wait = new WebDriverWait(driver, 15);
+        try {
+            wait.until(currentDriver -> currentDriver.findElements(humanVerification).stream()
+                    .anyMatch(WebElement::isDisplayed)
+                    || currentDriver.findElements(productTitle).stream().anyMatch(WebElement::isDisplayed));
+        } catch (TimeoutException e) {
+            throw new IllegalStateException(
+                    "Neither the product page nor a recognized Amazon verification page appeared within 15 seconds.", e);
+        }
+        if (driver.findElements(humanVerification).stream().anyMatch(WebElement::isDisplayed)) {
+            throw new IllegalStateException("Amazon requires human verification; the automated test cannot continue.");
+        }
     }
 
     public void clickFirstProduct() {
