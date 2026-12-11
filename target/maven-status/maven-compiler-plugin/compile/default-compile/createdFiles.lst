@@ -1,0 +1,9 @@
+com/Agorial/automation/seleniumpages/ProductPage.class
+com/Algorial/automation/BasePage.class
+com/Agorial/automation/seleniumpages/SearchProductPage.class
+com/Algorial/utils/Constants.class
+com/Agorial/automation/seleniumpages/CartPage.class
+com/Agorial/automation/seleniumpages/LoginPage.class
+com/Algorial/datatables/AddUser.class
+com/Algorial/utils/CommonOp.class
+com/Algorial/automation/ConfigFileReader.class
